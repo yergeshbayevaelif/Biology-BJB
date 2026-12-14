@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #11172B;
+  --color-navy-900: #161E38;
+  --color-purple-950: #292044;
+  --color-lavender-400: #A78BFA;
+  --color-turquoise-400: #42D6C5;
+  --color-cyan-300: #8BE5E5;
+  --color-paper-50: #F7F8FC;
+  --color-slate-300: #AAB2C5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #11172B;
+    color: #F7F8FC;
+    scroll-padding-top: 4.5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  /* Optical compensation for light type on dark surfaces */
+  p, li {
+    letter-spacing: 0.005em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #42D6C5;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle scientific coordinate dot grid */
+.bg-lab-grid {
+  background-image: radial-gradient(rgba(139, 229, 229, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
